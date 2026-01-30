@@ -1,0 +1,19 @@
+[package]
+name = "ring-vrf-demo"
+version = "0.1.0"
+edition = "2021"
+description = "Example demonstrating RingVRF usage"
+
+[dependencies]
+bandersnatch_vrfs = { git = "https://github.com/w3f/ring-vrf", rev = "0fef8266d851932ad25d6b41bc4b34d834d1e11d", default-features = false, features = ["std", "getrandom"] }
+ark-std = "0.4"
+ark-ec = "0.4"
+rand_core = "0.6"
+
+# Patch fflonk to use a version compatible with arkworks 0.4
+# The upstream fflonk package was renamed to w3f-pcs and updated to ark 0.5,
+# but ring-vrf requires ark 0.4 with the old package name.
+# We use davxy's fork at commit 1e854f3 which has ark 0.4 support.
+# (Using a fork because Cargo patches require a different source URL)
+[patch."https://github.com/w3f/fflonk"]
+fflonk = { git = "https://github.com/davxy/fflonk", rev = "1e854f35e9a65d08b11a86291405cdc95baa0a35" }

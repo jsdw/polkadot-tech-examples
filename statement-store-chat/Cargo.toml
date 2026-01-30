@@ -1,0 +1,28 @@
+[package]
+name = "statement-store-chat"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Subxt for blockchain interaction
+subxt-rpcs = "0.50.0-beta.3"
+subxt-signer = { version = "0.50.0-beta.3", features = ["sr25519"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# SCALE codec for statement encoding
+parity-scale-codec = { version = "3", features = ["derive"] }
+
+# Cryptography
+sha2 = "0.10"
+hkdf = "0.12"
+aes-gcm = "0.10"
+p256 = { version = "0.13", features = ["ecdh"] }
+rand = "0.8"
+
+# Utilities
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4.5.55", features = ["derive"] }
